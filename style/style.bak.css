@@ -1,0 +1,637 @@
+/* ================= 1. 变量定义 ================= */
+:root {
+    --palace-red: #d92032;    
+    --warm-white: #f9f7f2;   
+    --deep-gray: #333333;    
+    --gold-accent: #a68950;  
+    --card-white: #ffffff;   
+    --max-width: 1200px;
+    --bigger-max-width: 1400px;
+}
+
+/* ================= 2. 字体定义 (Noto Sans SC) ================= */
+/* 包含从极细(100)到极粗(900)的完整定义 */
+
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-Thin.ttf') format('truetype'); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-ExtraLight.ttf') format('truetype'); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-ExtraBold.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../fonts/notosanssc/NotoSansSC-Black.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: swap; }
+
+/* ================= 3. 基础设置 ================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background-color: var(--warm-white);
+    color: var(--deep-gray);
+    font-weight: 400; /* 默认使用常规体 */
+    line-height: 1.6;
+}
+
+.container {
+    margin: 0 auto;
+    padding: 0 20px;
+    max-width: var(--max-width);
+}
+.container-lg {
+    max-width: var(--bigger-max-width);
+}
+/* ================= 4. 顶部导航 (Hickory Farms 风格) ================= */
+header {
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding-top: 15px;
+}
+
+/* 第一层：Logo 与工具栏 */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.header-spacer, .header-utility { flex: 1; }
+
+.logo-wrapper {
+    flex: 2;
+    text-align: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 600; /* 使用 Regular */
+    color: var(--palace-red);
+    letter-spacing: 2px;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+.logo .small{
+    font-size: 16px;
+    font-weight: 200; /* 使用 ExtraLight */
+    font-family: 'Noto Sans SC', sans-serif;
+}
+.logo .divider {
+    color: #ccc;
+    font-weight: lighter;
+    margin: 0 10px;
+}
+
+.logo-tagline {
+    font-size: 10px;
+    color: #999;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.header-utility {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.utility-link {
+    text-decoration: none;
+    font-size: 12px;
+    color: #666;
+    font-weight: 700; /* 使用 Bold */
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.utility-link:hover {
+    color: var(--palace-red);
+    border-bottom-color: var(--palace-red);
+}
+
+.utility-icon {
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+}
+
+/* 第二层：导航菜单 */
+.nav-wrapper {
+    background: #fff;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 600; /* 使用 SemiBold */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.main-nav ul li a:hover { color: var(--palace-red); }
+.highlight-link { color: var(--palace-red) !important; }
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .header-top { flex-direction: column; gap: 10px; }
+    .header-spacer { display: none; }
+    .nav-wrapper { overflow-x: auto; justify-content: flex-start; }
+    .main-nav ul { padding: 0 20px; gap: 20px; width: max-content; }
+}
+
+/* ================= 5. Hero & 核心优势 ================= */
+.hero {
+    height: 450px;
+    /* 注意：请确保图片路径正确 */
+    background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)), 
+                url('../media/banner.webp') no-repeat center/cover; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 4px solid var(--palace-red);
+}
+
+.features-wrap {
+    background: #fff;
+    padding: 40px 0;
+    position: relative;
+}
+
+/* 弧形装饰 */
+.features-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 0% 0% 50% 50% / 0% 0% 100% 100%;
+    z-index: 10;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-item { text-align: center; padding: 15px; }
+.feature-item h3 { color: var(--palace-red); font-size: 1.2rem; margin-bottom: 8px; }
+
+/* ================= 6. 产品专区 (已修复选择器错误) ================= */
+.product-section { 
+    padding: 60px 0 80px; 
+    /* background-color: #fcfcfc; */
+}
+
+.section-title { text-align: center; margin-bottom: 40px; }
+.mt-80 { margin-top: 60px; }
+
+/* 核心布局：改为4列 */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 【关键】一行四个 */
+    gap: 10px;
+}
+
+/* 卡片样式：改为上下结构 */
+.product-card {
+    background: #fff;
+    display: flex;
+    flex-direction: column; /* 【关键】垂直排列：上图下文 */
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative; /* 为了定位推荐标签 */
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+}
+
+/* 图片区域：占满宽度 */
+.product-img {
+    width: 100%;
+    height: 220px; /* 固定高度，保证整齐 */
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持比例填充 */
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img img { transform: scale(1.08); }
+
+/* 信息区域：居中展示 */
+.product-info {
+    width: 100%;
+    padding: 20px 15px; /* 调整内边距 */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 内容居中 */
+    text-align: center;  /* 文字居中 */
+    box-sizing: border-box; /* 确保padding不撑大盒子 */
+}
+
+/* 套餐名称 */
+.package-name {
+    font-size: 1.1rem; /* 稍微调小字号以适应窄卡片 */
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 12px;
+    height: 2.4rem; /* 限制高度，防止文字换行导致卡片高低不平 */
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 下面的红线装饰（居中） */
+.package-name::after {
+    display: none; /* 上下结构去掉这个红线可能更好看，或者你也可以保留 */
+}
+
+/* 列表优化：适应窄卡片 */
+.item-list { 
+    padding: 0; 
+    margin: 0; 
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* 列表内容居中 */
+    gap: 5px; /* 词条之间的间距 */
+}
+
+.item-list li {
+    font-size: 12px;
+    color: #666;
+    background: #f5f5f5; /* 给每个词条加个淡灰背景，像标签一样 */
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* 去掉原来的金色菱形点，改用纯净标签风 */
+.item-list li::before {
+    display: none;
+}
+
+/* 推荐标签：位置微调 */
+.tag-recommend {
+    position: absolute;
+    top: 10px; 
+    right: 10px; /* 改为右上角悬浮 */
+    background: var(--palace-red);
+    color: white;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 2;
+    border-bottom-left-radius: 4px; /* 恢复普通圆角 */
+}
+
+/* ================= 响应式适配 (重要) ================= */
+/* 平板端：一行两个 */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        padding: 0 20px;
+    }
+}
+
+/* 手机端：一行一个 */
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    .product-img {
+        height: 200px;
+    }
+}
+/* ================= 7. 礼盒配色 & 信任背书 ================= */
+.box-selection { padding: 40px 0 60px; position:relative; }
+.box-selection::before{
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0%;
+    width: 100%;
+    height:2px;
+    background-color: var(--palace-red);
+    z-index: 10;
+}
+.box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+.box-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 15px;
+    text-align: center;
+}
+.box-img-wrap {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 2px;
+}
+.red-bg { background: #fdf2f2; }
+.black-bg { background: #f5f5f5; }
+.box-img-wrap img {  height: auto; }
+.tip-text { text-align: center; font-size: 13px; color: var(--gold-accent); margin-top: 25px; }
+
+/* 信任背书 */
+.trust-section {
+    padding: 80px 0;
+    border-top: 1px solid #eee;
+    background-color: #fff;
+}
+.trust-layout {
+    display: flex;
+    gap: 50px;
+    align-items: stretch;
+}
+.trust-visual { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.store-showcase img { width: 100%; display: block; }
+.cert-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cert-item img { width: 100%; border: 1px solid #eee; padding: 5px; }
+.trust-content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.main-title { color: var(--palace-red); font-size: 2rem; margin-bottom: 25px; }
+.service-tags span {
+    border: 1px solid var(--palace-red);
+    color: var(--palace-red);
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+
+/* ================= 单品展示区 (Ingredients Style) ================= */
+
+.single-item-section {
+    padding: 60px 20px;
+    background-color: #fff; /* 纯白背景，突出食材原色 */
+    border-bottom: 1px solid #eee; /* 和下面区域做个区分 */
+}
+
+/* 网格布局：桌面端一行4个，两行正好8个位置 */
+.single-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; /* 间距大一点，显得高级 */
+    margin-top: 40px;
+}
+
+/* 单个产品容器 */
+.single-item {
+    text-align: center;
+    group: relative; /* 用于悬停效果 */
+    cursor: pointer;
+}
+
+/* 图片容器：做成稍微带一点圆角的正方形，像食材特写 */
+.single-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 强制正方形 */
+    border-radius: 50%; /* 【关键】圆形图片，像盘子一样展示食材，如果不喜欢圆形，改成 12px 就是圆角矩形 */
+    overflow: hidden;
+    background: #f9f9f9;
+    margin-bottom: 15px;
+    position: relative;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* 悬停时，图片加个红圈 */
+.single-item:hover .single-img-wrap {
+    border-color: var(--palace-red);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.single-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.single-item:hover .single-img-wrap img {
+    transform: scale(1.1); /* 图片微放大 */
+}
+
+/* 产品名称 */
+.single-item h3 {
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+/* 产品标签（如下酒神器、紧实瘦肉） */
+.item-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: #999;
+    border: 1px solid #ddd;
+    padding: 2px 8px;
+    border-radius: 20px; /* 胶囊形状 */
+    transition: all 0.3s;
+}
+
+.single-item:hover .item-tag {
+    color: var(--palace-red);
+    border-color: var(--palace-red);
+    background: #fff5f5;
+}
+
+/* === 最后一个“定制引导卡片”的特殊样式 === */
+.custom-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-content {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%; /* 保持和图片形状一致 */
+    background: var(--palace-red); /* 醒目的红色背景 */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(217, 32, 50, 0.3);
+    transition: transform 0.3s;
+}
+
+.custom-card:hover .custom-content {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.custom-content h3 {
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.custom-content p {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.btn-mini {
+    background: #fff;
+    color: var(--palace-red);
+    padding: 5px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+/* === 响应式适配 === */
+@media (max-width: 1024px) {
+    .single-grid {
+        grid-template-columns: repeat(3, 1fr); /* 平板3列 */
+    }
+}
+
+@media (max-width: 600px) {
+    .single-grid {
+        grid-template-columns: repeat(2, 1fr); /* 手机2列 */
+        gap: 15px;
+    }
+    .single-item h3 { font-size: 15px; }
+}
+
+/* ================= 8. 咨询 & 页脚 ================= */
+.contact-cta {
+    background: var(--palace-red);
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+}
+.btn-contact {
+    display: inline-block;
+    padding: 12px 35px;
+    background: var(--gold-accent);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 2px;
+    margin-top: 20px;
+}
+
+footer {
+    padding: 60px 0;
+    background: #f4f4f4;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+}
+.footer-brand {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--palace-red);
+    letter-spacing: 2px;
+}
+.footer-nav ul {
+    list-style: none;
+    padding: 15px 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+.footer-nav ul li a { text-decoration: none; color: #666; font-size: 14px; }
+.footer-info p { margin: 5px 0; font-size: 12px; color: #999; }
+
+/* 全局响应式补充 */
+@media (max-width: 768px) {
+    .product-grid, .box-grid, .trust-layout, .features { grid-template-columns: 1fr; }
+    .product-card { flex-direction: column; }
+    .product-img, .product-info { width: 100%; }
+    .trust-layout { flex-direction: column; }
+    .footer-nav ul { flex-wrap: wrap; gap: 20px; }
+}
+
+/* 1. 容器：控制整体间距 */
+.product-section .section-title {
+    text-align: center;
+    margin-bottom: 50px; /* 拉大标题和下面产品的距离，更大气 */
+    position: relative;
+}
+
+/* 2. 大字 (h2)：蜀鼎乐 · 礼盒规格详情 */
+.product-section .section-title h2 {
+    font-size: 32px;        /* 字号加大 */
+    font-weight: 700;       /* 用 Bold，不要用最粗的 900 */
+    color: #222;            /* 深黑色，显质感 */
+    margin: 0 0 15px 0;     /* 下方留白 */
+    letter-spacing: 1px;    /* 字间距微增 */
+    font-family: 'Noto Sans SC', sans-serif;
+    position: relative;
+    display: inline-block;  /* 为了做装饰线 */
+}
+
+/* 大字下方加一个精致的红线装饰 */
+.product-section .section-title h2::after {
+    content: '';
+    display: block;
+    width: 60px;            /* 短红线 */
+    height: 3px;
+    background-color: var(--palace-red);
+    margin: 15px auto 0;    /* 居中 */
+    border-radius: 2px;
+}
+
+/* 3. 小字 (p)：四种心意规格... */
+.product-section .section-title p {
+    font-size: 16px;        /* 确保字号清晰，不要太小 */
+    color: #666;            /* 使用经典灰，形成层次 */
+    font-weight: 400;       /* 常规字重 */
+    line-height: 1.6;
+    max-width: 700px;       /* 限制宽度，防止单行过长难读 */
+    margin: 20px auto 0;    /* 顶部拉开距离，居中 */
+    letter-spacing: 0.5px;
+}
