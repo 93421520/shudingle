@@ -1,4 +1,4 @@
-@import url('fonts.css');
+﻿@import url('fonts.css');
 /* ================= Louis Vuitton 风格：蜀鼎乐至臻视觉规范 ================= */
 :root {
     --palace-red: #3f0b10;    
@@ -117,10 +117,7 @@ header:hover {
 }
 
 /* === 2. LV 叙事级 Hero Banner === */
-.hero-wrapper {
-    position: relative; width: 100%; height: 100vh; /* 全屏高度 */
-    background: #000; overflow: hidden;
-}
+
 
 /* 核心：红黑灰光影渐变 */
 .hero-slide {
@@ -128,7 +125,7 @@ header:hover {
     display: flex; align-items: center;
     /* 模拟 LV 影棚布光：左侧深灰(空间感)，右侧暗红光晕(礼盒位) */
     background: 
-        radial-gradient(circle at 75% 50%, rgba(139, 32, 50, 0.25) 0%, transparent 60%),
+        radial-gradient(circle at 45% 50%, rgba(139, 32, 50, 0.25) 0%, transparent 60%),
         linear-gradient(135deg, #2c2c2c 0%, #111 50%, #000 100%);
     opacity: 0; transition: opacity 1.2s ease-in-out;
 }
@@ -141,11 +138,67 @@ header:hover {
     padding-left: 80px;
     max-width: 595px;
 }
-.hero-slides .slide-1{
+.hero-slides,.hero-slides .slide-1{
+    width:100%;
+    height: 100%;
+    position: relative;
+}
+/* .hero-slides .slide-1 .hero-content{
     background-image: url('../images/banner-1.webp');
     background-repeat: no-repeat;
     background-size: 50% auto;
     background-position: 100% 30%;
+} */
+
+.hero-slides .slide-1::before {
+    content: "";        /* 必须：激活伪类元素 */
+    position: absolute; /* 关键：脱离文档流，不影响原有内容 */
+    top: 0;
+    left: 0;
+    width: 100%;        /* 与父元素同宽 */
+    height: 100%;       /* 与父元素同高 */
+    z-index: 1;        /* 关键：把背景图放到内容下方 */
+    /* 迁移原有背景样式 */
+    background-image: url('../images/banner-1.webp');
+    background-repeat: no-repeat;
+    background-size: 50% auto;
+    background-position: 100% 20%;
+    background-attachment:fixed;
+}
+.hero-slides .slide-2::before {
+    content: "";        /* 必须：激活伪类元素 */
+    position: absolute; /* 关键：脱离文档流，不影响原有内容 */
+    top: 0;
+    left: 0;
+    width: 100%;        /* 与父元素同宽 */
+    height: 100%;       /* 与父元素同高 */
+    z-index: 1;        /* 关键：把背景图放到内容下方 */
+    /* 迁移原有背景样式 */
+    background-image: url('../images/banner-2.webp');
+    background-repeat: no-repeat;
+    background-size: 50% 100%;
+    background-position: 100% 30%;
+    mix-blend-mode:hard-light; 
+    background-attachment:fixed;
+
+    /* --- 核心优化：双向线性透明遮罩 --- */
+    /* 1. to bottom: 顶部透明 -> 底部不透明 */
+    /* 2. to right:  左侧透明 -> 右侧不透明 */
+    /* 两者叠加会产生一种从左上角向右下角扩散的“渐入”感 */
+    -webkit-mask-image: 
+        linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 100%),
+        linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%);
+    mask-image: 
+        linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 100%),
+        linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%);
+
+    /* 关键：必须设置 mask-composite 确保两个遮罩是“相交”关系 */
+    /* 这样只有当两个方向都不透明时，图片才最清晰 */
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
 }
 .hero-title {
     font-size: 56px; font-weight: 200; color: #fff;
@@ -187,6 +240,7 @@ header:hover {
     align-items: center;
     height: 100%;
     padding: 0 50px; /* 增加左右间距，让“企业报价”不要太靠边 */
+    z-index: 2;
 }
 
 /* 修正轮播指示点位置 */
@@ -343,9 +397,10 @@ header.luxury-header:hover {
 .hero-wrapper {
     position: relative;
     width: 100%;
-    height: 100vh; /* 强制全屏高度 */
+    height: 60vh; /* 强制全屏高度 */
     background: #111;
     overflow: hidden;
+    min-height: 400px;
 }
 
 .hero-slide {
@@ -1180,6 +1235,9 @@ section {
     background-color: #111111; /* 统一暗黑基调 */
     padding: 100px 0 40px;
     color: #666666;
+    background: 
+        radial-gradient(circle at 65% 70%, rgba(139, 32, 50, 0.25) 0%, transparent 60%),
+        linear-gradient(135deg, #2c2c2c 0%, #111 50%, #000 100%);
 }
 
 .footer-main-lv {
@@ -1651,8 +1709,32 @@ header.inside-header {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 40px;
+    counter-reset: feature-counter;
 }
 
+.package-detail-feature {
+    position: relative;
+    padding: 40px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    counter-increment: feature-counter;
+}
+
+.package-detail-feature:hover {
+    border-color: var(--palace-red);
+    transform: translateY(-5px);
+}
+
+.package-detail-feature::before {
+    content: "0" counter(feature-counter);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: "Times New Roman", serif;
+    font-size: 30px;
+    color: #f0f0f0;
+}
 .package-detail-feature h3 {
     font-size: 18px;
     font-weight: 300;
@@ -1822,15 +1904,18 @@ header.inside-header {
 
 /* --- 详情页专用 V2 布局 --- */
 .package-hero-v2 {
-    padding: 140px 0 80px; /* 避开悬浮导航 */
-    background-color: var(--luxury-gray);
+    padding: 180px 0 120px;
+    background-color: #fbfbfd;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0);
+    background-size: 40px 40px;
+    clear: both;
 }
 
 .hero-grid-v2 {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr; /* 黄金比例 */
-    gap: 60px;
-    align-items: start;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 100px;
+    align-items: flex-start;
 }
 
 /* 隐藏原生 radio */
@@ -1839,18 +1924,38 @@ header.inside-header {
 /* 主图容器 */
 .gallery-main {
     position: relative;
-    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 580px;
+    min-height: 520px;
     background: #fff;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+    border: none;
+}
+
+.gallery-main::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    bottom: 20px;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #eee, transparent);
+    pointer-events: none;
 }
 
 .gallery-item {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: 0.5s ease;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .gallery-item img {
@@ -1859,6 +1964,11 @@ header.inside-header {
     object-fit: cover;
     /* 品牌滤镜 */
     filter: brightness(0.95);
+}
+
+.product-info-panel {
+    padding: 40px 0 0 20px;
+    border-top: 1px solid #111;
 }
 
 /* 逻辑联动 */
@@ -1873,11 +1983,12 @@ header.inside-header {
 }
 
 .gallery-thumbs label {
-    width: 80px;
-    height: 80px;
-    border: 1px solid #ddd;
+    width: 70px;
+    height: 70px;
+    border: 1px solid #eee;
+    padding: 2px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .gallery-thumbs label img { width: 100%; height: 100%; object-fit: cover; }
@@ -1888,37 +1999,501 @@ header.inside-header {
 }
 
 /* 右侧参数面板样式 */
-.category-tag { color: var(--palace-red); font-size: 14px; letter-spacing: 2px; }
-.product-title { font-size: 42px; margin: 15px 0; font-weight: 500; }
+.category-tag {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.category-tag::before {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: var(--palace-red);
+}
+
+.product-title {
+    font-weight: 300;
+    font-size: 44px;
+    letter-spacing: 8px;
+    margin: 20px 0 40px;
+}
 .product-price { font-size: 24px; color: #666; margin-bottom: 40px; }
 
 .spec-table {
-    border-top: 1px dashed #ccc;
-    margin-bottom: 40px;
+    border-top: none;
+    margin-bottom: 60px;
 }
 
 .spec-row {
     display: flex;
     justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px dashed #eee;
+    padding: 20px 0;
+    border-bottom: 1px solid #eaeaea;
     font-size: 15px;
 }
 
-.spec-row .label { color: #888; }
-.btn-order {
-    display: inline-block;
-    background: var(--luxury-black);
-    color: white;
-    padding: 18px 45px;
-    text-decoration: none;
+.spec-row .label {
+    font-size: 12px;
     letter-spacing: 2px;
-    transition: 0.3s;
+    color: #aaa;
 }
 
-.btn-order:hover { background: var(--palace-red); }
+.spec-row .val {
+    font-weight: 400;
+    color: #111;
+}
+.btn-order {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    border: 1px solid #111;
+    background: #111;
+    color: #fff;
+    padding: 18px 45px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-order:hover {
+    background: transparent;
+    color: #111;
+}
 
 /* 移动端适配 */
 @media (max-width: 1024px) {
     .hero-grid-v2 { grid-template-columns: 1fr; gap: 40px; }
+    .product-info-panel { padding-left: 0; }
+}
+
+/* ================= 场景定制版块：色彩修复与呼吸感增强版 ================= */
+.scenario-horizontal {
+    background-color: #fbfbfd;
+    padding: 100px 0; /* 增加版块上下间距 */
+}
+
+.sh-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.sh-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.sh-item {
+    flex: 1;
+    background: #fff; /* 给下方文字区一个白底，增加层次 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.5s ease;
+}
+
+/* 1. 图形容器：修正高度与颜色丢失问题 */
+.sh-img-box {
+    position: relative;
+    height: 200px; /* 锁定 200px，确保图标不显拥挤 */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 颜色回归：确保这些类名在 HTML 中正确对应 */
+.abstract-bg-business { background: linear-gradient(135deg, #2c080b 0%, #d92032 100%); } /* 故宫红渐变 */
+.abstract-bg-staff { background: linear-gradient(135deg, #2c2c2c 0%, #4a4a4a 100%); }   /* 商务灰渐变 */
+.abstract-bg-private { background: linear-gradient(135deg, #000000 0%, #2c2c2c 100%); } /* 极客黑渐变 */
+
+.abstract-icon {
+    font-family: "Georgia", serif;
+    font-size: 64px; /* 适中的大小 */
+    color: rgba(255, 255, 255, 0.15); /* 稍微调高透明度，让它可见但保持高级 */
+    z-index: 1;
+    transition: all 0.6s ease;
+}
+
+.abstract-line {
+    position: absolute;
+    width: 30px;
+    height: 1px;
+    background: #d4af37;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 2. 文字区域：解决“贴边”问题，增加内边距 */
+.sh-text {
+    padding: 35px 25px; /* 增加四周内边距，让文字离边缘远一点 */
+    text-align: center;
+}
+
+.sh-text h3 {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.sh-text p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 25px; /* 增加描述文字与按钮的距离 */
+}
+
+.sh-link {
+    font-size: 11px;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+    transition: all 0.3s;
+}
+
+/* 3. 悬停交互微调 */
+.sh-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.sh-item:hover .abstract-icon {
+    color: rgba(212, 175, 55, 0.4);
+    transform: scale(1.1);
+}
+
+.sh-item:hover .sh-link {
+    color: #d92032;
+    border-color: #d92032;
+}
+
+/* 响应式 */
+@media (max-width: 992px) {
+    .sh-grid { flex-direction: column; gap: 40px; }
+    .sh-img-box { height: 180px; }
+}
+
+/* ================= 场景定制版块：高级盒装概念版 ================= */
+.scenario-horizontal {
+    background-color: #fbfbfd;
+    padding: 120px 0; /* 增加深度，大品牌需要极大的留白空间 */
+}
+
+.sh-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.sh-grid {
+    display: flex;
+    gap: 40px; /* 加大卡片间距，提升透气感 */
+    justify-content: space-between;
+}
+
+.sh-item {
+    flex: 1;
+    background: #ffffff;
+    /* 关键：模拟高级礼盒的物理厚度感 */
+    box-shadow: 0 15px 45px rgba(0,0,0,0.04);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.03); /* 极淡的边缘线，像纸盒的折痕 */
+}
+
+/* 1. 图形容器：模拟“开盖”后的内部深邃感 */
+.sh-img-box {
+    position: relative;
+    height: 160px; /* 高度更克制，显得更清爽 */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 颜色回归与光影：模拟丝绸内衬的质感 */
+.abstract-bg-business { 
+    background: linear-gradient(135deg, #1d0508 0%, #3f0b10 100%); 
+} 
+.abstract-bg-staff { 
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%); 
+} 
+.abstract-bg-private { 
+    background: linear-gradient(135deg, #000 0%, #111 100%); 
+}
+
+.abstract-icon {
+    font-family: "Georgia", serif;
+    font-size: 50px;
+    color: rgba(255, 255, 255, 0.08); /* 极弱的字母投影 */
+    letter-spacing: 0;
+    transition: all 0.6s ease;
+    z-index: 1;
+}
+
+/* 模拟礼盒封贴的金色横线 */
+.abstract-line {
+    position: absolute;
+    width: 25px;
+    height: 1px;
+    background: #d4af37;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.6;
+}
+
+/* 2. 文字区域：彻底解决贴边，增加呼吸感 */
+.sh-text {
+    padding: 45px 30px; /* 增加内边距，文字绝对不贴边 */
+    text-align: center;
+}
+
+.sh-text h3 {
+    font-size: 19px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.sh-text p {
+    font-size: 12px;
+    color: #999;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    height: 40px; /* 固定高度确保对齐 */
+}
+
+/* 按钮改为极简下划线 */
+.sh-link {
+    font-size: 10px;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee;
+    transition: all 0.4s;
+    display: inline-block;
+}
+
+/* 3. 悬停交互：模拟“礼盒弹出”效果 */
+.sh-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.08); /* 悬浮阴影更柔和广阔 */
+    border-color: rgba(212, 175, 55, 0.2);
+}
+
+.sh-item:hover .abstract-icon {
+    color: rgba(212, 175, 55, 0.3); /* 悬停时透出暗金 */
+    transform: scale(1.05);
+}
+
+.sh-item:hover .sh-link {
+    color: #d92032;
+    border-color: #d92032;
+    letter-spacing: 4px; /* 悬停时字间距微增，体现优雅反馈 */
+}
+
+/* 响应式适配 */
+@media (max-width: 992px) {
+    .sh-grid { flex-direction: column; gap: 30px; }
+    .sh-text { padding: 40px 20px; }
+}
+
+/* ================= 礼盒组合建议：单品模块精修 ================= */
+.scenario-horizontal {
+    background-color: #fbfbfd;
+    padding: 100px 0; /* 增加版块间距，拒绝粘连 */
+}
+
+.sh-header {
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.sh-grid {
+    display: flex;
+    gap: 25px; /* 卡片之间的缝隙 */
+    justify-content: center;
+}
+
+.sh-item {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #f0f0f0; /* 极细边框模拟盒子外壳 */
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 顶部图形区：改为扁平的“产品标识区” */
+.sh-img-box {
+    position: relative;
+    height: 120px; /* 压缩高度，更精致 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 品牌渐变色回归，但作为背景的“内衬”使用 */
+    background: #111;
+}
+
+/* 渐变色微调：降低对比度，增加丝绸质感 */
+.abstract-bg-business { background: linear-gradient(180deg, #2c080b 0%, #3f0b10 100%); }
+.abstract-bg-staff { background: linear-gradient(180deg, #222 0%, #333 100%); }
+.abstract-bg-private { background: linear-gradient(180deg, #000 0%, #1a1a1a 100%); }
+
+.abstract-icon {
+    font-family: "Georgia", serif;
+    font-size: 32px; /* 进一步缩小，显得更神秘、更高档 */
+    color: rgba(212, 175, 55, 0.3); /* 淡淡的金棕色 */
+    letter-spacing: 2px;
+}
+
+/* 文字区域：彻底重排，解决你划红框的“贴边”和“土气”问题 */
+.sh-text {
+    padding: 45px 30px; /* 强制拉开文字与边缘的距离 */
+    text-align: center;
+}
+
+.sh-text h3 {
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 4px; /* 加大字间距 */
+    color: #111;
+    margin-bottom: 12px;
+}
+
+/* 增加一个“规格建议”小标签，体现这是在介绍盒装产品 */
+.sh-text::before {
+    content: "COLLECTION ITEMS";
+    display: block;
+    font-size: 9px;
+    color: #d4af37;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.sh-text p {
+    font-size: 12px;
+    color: #888;
+    line-height: 2; /* 增加行高，显得透气 */
+    margin-bottom: 30px;
+    border-top: 1px solid #f5f5f5; /* 增加一根淡淡的分隔线 */
+    padding-top: 20px;
+}
+
+.sh-link {
+    font-size: 11px;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+/* 悬停反馈：整体上浮，边框微亮 */
+.sh-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+    border-color: #d4af37;
+}
+
+.sh-item:hover .sh-link {
+    color: #d4af37;
+    border-color: #d4af37;
+}
+
+/* 适配移动端 */
+@media (max-width: 768px) {
+    .sh-grid { flex-direction: column; padding: 0 20px; }
+    .sh-text { padding: 35px 20px; }
+}
+
+/* 优化版块基础间距 */
+.luxury-product-showcase, 
+.scenario-horizontal, 
+.single-item-atelier, 
+.luxury-about, 
+.luxury-cta {
+    padding: 85px 0; /* 统一收紧，增加节奏感 */
+}
+
+/* 增加背景交替，打破“白成一片”的松散感 */
+.scenario-horizontal {
+    background-color: #f9f9f9; /* 极浅灰缓冲 */
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.product-card-lv {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.03); /* 极细边框 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); /* 柔和投影 */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-card-lv:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08); /* 悬浮时更有分量 */
+}
+
+/* 统一图片容器高度，防止参差不齐 */
+.product-image-wrap-lv {
+    height: 220px; /* 稍微缩小高度，使卡片更紧凑 */
+    background: #fdfdfd; 
+}
+
+.sh-grid {
+    gap: 20px; /* 减小间距 */
+}
+
+.sh-item {
+    background: #ffffff;
+    border: 1px solid #eee;
+    padding-bottom: 30px; /* 增加底部留白 */
+}
+
+.sh-img-box {
+    height: 160px; /* 压缩图形区高度 */
+    margin-bottom: 0; 
+}
+
+.sh-text {
+    padding: 30px 20px; /* 内部收紧 */
+}
+
+.sh-text h3 {
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.sh-text p {
+    font-size: 12px;
+    height: 40px; /* 强制对齐描述文字 */
+    margin-bottom: 20px;
+}
+
+.section-header-lv, .sh-header, .atelier-header {
+    margin-bottom: 55px; /* 减小标题与内容的距离 */
+}
+
+/* 增加装饰线 */
+.section-header-lv::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    background: var(--palace-red);
+    margin: 20px auto 0;
 }

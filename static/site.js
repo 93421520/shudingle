@@ -1,16 +1,19 @@
-/* global window, document */
+﻿/* global window, document */
 (() => {
     "use strict";
 
     const Slider = {
+        /**
+         * 蜀鼎乐至臻画廊初始化
+         * @param {Object} options 配置项
+         */
         create(options) {
             const config = Object.assign(
                 {
                     root: null,
-                    inputSelector: 'input[type="radio"]',
                     interval: 5000,
-                    autoplay: true,
-                    pauseOnHover: true,
+                    autoplay: false,
+                    activeClass: "is-active",
                 },
                 options || {}
             );
@@ -24,29 +27,39 @@
                 return null;
             }
 
-            const inputs = Array.from(root.querySelectorAll(config.inputSelector));
-            if (!inputs.length) {
+            const mainItems = root.querySelectorAll(".gallery-item");
+            const thumbItems = root.querySelectorAll(".gallery-thumbs label");
+
+            if (!mainItems.length) {
                 return null;
             }
 
+            let currentIndex = 0;
             let timerId = null;
 
-            const getCurrentIndex = () => {
-                const index = inputs.findIndex((input) => input.checked);
-                return index >= 0 ? index : 0;
-            };
-
             const go = (index) => {
-                const safeIndex = ((index % inputs.length) + inputs.length) % inputs.length;
-                inputs[safeIndex].checked = true;
+                const safeIndex = ((index % mainItems.length) + mainItems.length) % mainItems.length;
+
+                mainItems.forEach((item, i) => {
+                    item.style.opacity = i === safeIndex ? "1" : "0";
+                    item.style.zIndex = i === safeIndex ? "2" : "1";
+                });
+
+                thumbItems.forEach((thumb, i) => {
+                    if (i === safeIndex) {
+                        thumb.style.borderColor = "#3f0b10";
+                        thumb.style.opacity = "1";
+                    } else {
+                        thumb.style.borderColor = "#eee";
+                        thumb.style.opacity = "0.6";
+                    }
+                });
+
+                currentIndex = safeIndex;
             };
 
             const next = () => {
-                go(getCurrentIndex() + 1);
-            };
-
-            const prev = () => {
-                go(getCurrentIndex() - 1);
+                go(currentIndex + 1);
             };
 
             const stop = () => {
@@ -57,42 +70,28 @@
             };
 
             const start = () => {
-                if (!config.autoplay || timerId) {
-                    return;
+                if (config.autoplay && !timerId) {
+                    timerId = window.setInterval(next, config.interval);
                 }
-                timerId = window.setInterval(next, config.interval);
             };
 
-            if (config.pauseOnHover) {
-                root.addEventListener("mouseenter", stop);
-                root.addEventListener("mouseleave", start);
-                root.addEventListener("focusin", stop);
-                root.addEventListener("focusout", start);
-            }
-
-            document.addEventListener("visibilitychange", () => {
-                if (document.hidden) {
-                    stop();
-                } else {
-                    start();
-                }
+            thumbItems.forEach((thumb, index) => {
+                thumb.addEventListener("click", () => {
+                    go(index);
+                    if (config.autoplay) {
+                        stop();
+                    }
+                });
             });
 
+            go(0);
             start();
 
             return {
-                start,
-                stop,
-                next,
-                prev,
                 go,
-                destroy() {
-                    stop();
-                    root.removeEventListener("mouseenter", stop);
-                    root.removeEventListener("mouseleave", start);
-                    root.removeEventListener("focusin", stop);
-                    root.removeEventListener("focusout", start);
-                },
+                next,
+                stop,
+                start,
             };
         },
     };
