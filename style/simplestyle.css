@@ -1238,6 +1238,7 @@ section {
     background: 
         radial-gradient(circle at 65% 70%, rgba(139, 32, 50, 0.25) 0%, transparent 60%),
         linear-gradient(135deg, #2c2c2c 0%, #111 50%, #000 100%);
+        
 }
 
 .footer-main-lv {
